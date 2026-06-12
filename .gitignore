@@ -1,0 +1,10 @@
+# ignore arduino build and temporary files
+Build/
+Bin/
+*.hex
+*.elf
+*.o
+
+#Ignore local Os clutter
+.Ds_Store
+Thumbs.db
