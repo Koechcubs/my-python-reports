@@ -20,6 +20,7 @@ void pulsecounter1(){
 void setup(){
   pinMode(sensor,INPUT_PULLUP);
   pinMode(sensor1,INPUT_PULLUP);
+  Serial.begin(9600);
   
   attachInterrupt(digitalPinToInterrupt(sensor),pulsecounter,RISING);
   attachInterrupt(digitalPinToInterrupt(sensor1),pulsecounter1,RISING);
@@ -46,6 +47,10 @@ void loop(){
   interrupts();
   float flowrate = count/7.5;
   float flowrate1 = count1/7.5;
+
+  Serial.print(flowrate);
+  Serial.print(',');
+  Serial.println(flowrate1);
 
   lcd.setCursor(0,0);
   lcd.print("In: ");
